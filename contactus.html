@@ -3,133 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nostra</title>
+    <title>Nostra | Contact Us</title>
     <!--Link CSS File-->
     <link rel="stylesheet" href="style.css">
     <!--Link Google Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <!--Link Font Awesome-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
 </head>
-<body>
+<body class="contact-page">
+    <!-- Loading Animation -->
+    <div id="loader" class="loader-container">
+        <div class="loader-spinner"></div>
+    </div>
 
-
-
-    
-
-   
-
-        <!--Navigation Bar-->
-        <nav class="navbar">
-            <h1>Nostra</h1>
-            <div class="navbar-links">
-                <p class="navbar-link"><a href="./index.html">Home</a></p>
-                <p class="navbar-link"><a href="./index.html">New Arrival</a></p>
-                <p class="navbar-link"><a href="./index.html">Most Wanted</a></p>
-                <p class="navbar-link"><a href="collections.html">Collections</a></p>
-                <p class="navbar-link"><a href="./contactus.html">Contact Us</a></p>
-            </div>
-            
-
-            <div class="navbar-menu-toggle">
-                <i id="side-navbar-activate" class="fa-solid fa-bars"></i>
-            </div>
-
-            
-
-            
-
-        </nav>
-
-        <!--Side Navbar-->
-
-        <div class="side-navbar"> 
-            <p style="text-align: right;">
-                <i id="side-navbar-close" class="fa-solid fa-xmark"></i>
-            </p>
-            <div class="side-navbar-links">
-
-                <p class="side-navbar-link"><a href="./index.html">Home</a></p>
-                <p class="side-navbar-link"><a href="./index.html">New Arrival</a></p>
-            <p class="side-navbar-link"><a href="./index.html">Most Wanted</a></p>
-            <p class="side-navbar-link"><a href="./collections.html">Collections</a></p>
-            <p class="side-navbar-link"><a href="./contactus.html">Contact Us</a></p>
-            </div>
-            
+    <!--Navigation Bar-->
+    <header class="navbar" id="navbar">
+        <div class="navbar-logo">
+            <a href="index.html"><h1>Nostra</h1></a>
         </div>
+        <nav class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#new-arrival">New Arrival</a>
+            <a href="index.html#most-wanted">Most Wanted</a>
+            <a href="collections.html">Collections</a>
+            <a href="contactus.html" class="active">Contact Us</a>
+        </nav>
+        <div class="navbar-actions">
+            <button id="theme-toggle" aria-label="Toggle Dark Mode" class="action-btn"><i class="fa-regular fa-moon"></i></button>
+            <a href="#" aria-label="Wishlist" class="action-btn" id="wishlist-btn">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge" id="wishlist-count">0</span>
+            </a>
+            <button class="navbar-menu-toggle" id="side-navbar-activate" aria-label="Open Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
 
-        <div class="container">
+    <!--Side Navbar-->
+    <aside class="side-navbar" id="side-navbar"> 
+        <div class="side-navbar-header">
+            <h2>Menu</h2>
+            <button id="side-navbar-close" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="side-navbar-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#new-arrival">New Arrival</a>
+            <a href="index.html#most-wanted">Most Wanted</a>
+            <a href="collections.html">Collections</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+    </aside>
 
-
-
-  <div class="contact-form">
-    <h2>Contact Us</h2>
-    <form action="#" method="post">
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" required>
-      
-      <label for="email">Email:</label>
-      <input type="text" id="email" name="email" required>
-      
-      <label for="message">Message:</label>
-      <textarea id="message" name="message" required></textarea>
-      
-      <input type="submit" value="Submit">
-    </form>
-  </div>
-
-  </div>
-
-       
-
-
-
-   
-
-  
-
-
-    <div class="news">
-        <h2>Join our News Letter</h2>
-        <p style="text-align: center;">Signup for our email newspaper to get exclusive discounts, updates, and more</p>
-        <div style="margin-top: 10px;">
-        <input class="search">
-    </div>
-    <div>
-        <button> Subscribe <i class="fa-solid fa-arrow-right"></i> </button>
-    </div>
-    </div>
-
-    </div>
-
-    <div class="footer">
-        <div class="footer-container">
-            <div class="footer-box-1">
-                <h2 class="headingText">Nostra</h2>
-                <p>The Standard chunk of Lorem ipsum
-                    used since the 1500s is reprodused
-                    below for those interest</p>
-                <div class="footer-icon-container">
-                    <i class="icon fa-brands fa-instagram" style="color: #ffffff;"></i>
-                    <i class="icon fa-brands fa-twitter" style="color: #ffffff;"></i>
-                    <i class="icon fa-brands fa-facebook" style="color: #ffffff;"></i>
+    <main class="container">
+        <section class="contact-split-layout section-padding">
+            <div class="contact-left reveal-scroll">
+                <div class="contact-info">
+                    <h1 class="page-title">Get in Touch</h1>
+                    <p class="contact-desc">We'd love to hear from you. Whether you have a question about our collections, sizing, or anything else, our team is ready to answer all your questions.</p>
+                    
+                    <div class="info-block">
+                        <i class="fa-solid fa-location-dot info-icon"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>123 Fashion Avenue<br>New York, NY 10012</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-block">
+                        <i class="fa-solid fa-phone info-icon"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+1 (555) 123-4567<br>Mon-Fri, 9am - 6pm EST</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-block">
+                        <i class="fa-solid fa-envelope info-icon"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>hello@nostrafashion.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-socials">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="map-placeholder">
+                    <!-- Google Maps Iframe placeholder -->
+                    <div class="map-dummy">
+                        <i class="fa-regular fa-map"></i>
+                        <p>Map Location</p>
+                    </div>
                 </div>
             </div>
-
             
+            <div class="contact-right reveal-scroll">
+                <div class="glass-contact-form glass-card">
+                    <h2>Send a Message</h2>
+                    <form id="contact-form" action="#" method="post" onsubmit="event.preventDefault();">
+                        <div class="floating-input-group">
+                            <input type="text" id="name" name="name" required placeholder=" ">
+                            <label for="name">Full Name</label>
+                            <span class="input-highlight"></span>
+                        </div>
+                        
+                        <div class="floating-input-group">
+                            <input type="email" id="email" name="email" required placeholder=" ">
+                            <label for="email">Email Address</label>
+                            <span class="input-highlight"></span>
+                        </div>
+                        
+                        <div class="floating-input-group">
+                            <input type="text" id="subject" name="subject" required placeholder=" ">
+                            <label for="subject">Subject</label>
+                            <span class="input-highlight"></span>
+                        </div>
+                        
+                        <div class="floating-input-group">
+                            <textarea id="message" name="message" required placeholder=" "></textarea>
+                            <label for="message">Your Message</label>
+                            <span class="input-highlight"></span>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-100">Send Message <i class="fa-regular fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
 
+        <!-- FAQ Section -->
+        <section class="faq-section section-padding reveal-scroll">
+            <h2 class="section-title text-center">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">What is your return policy? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>We accept returns within 30 days of purchase for unworn, unwashed items with original tags attached. Refunds are issued to the original payment method.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Do you ship internationally? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Yes, we ship to most countries worldwide. International shipping rates vary based on location and order size.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How can I track my order? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Once your order ships, you will receive a tracking link via email allowing you to monitor the status of your delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2 class="footer-logo">Nostra</h2>
+                <p>Modern essentials crafted with purpose. Redefining everyday wear.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Collections</h3>
+                <ul>
+                    <li><a href="#">Summer 2024</a></li>
+                    <li><a href="#">Essentials</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
         </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year">2023</span> Nostra.com. All rights reserved.</p>
+        </div>
+    </footer>
 
-        <p class="subtitle">@ 2023 Nostra.com</p>
-    </div>
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
 
-   
-    
-    <!--Link Javascript File-->
-    <script src="./contact.js"></script>
+    <!-- Scripts -->
+    <script type="module" src="contact.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

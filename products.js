@@ -3,81 +3,119 @@ const products = [
         id:1,
         name:"Floral Summer Shirt",
         src:"products/f1.jpg",
-        desc:"",
+        desc:"A lightweight, breathable floral summer shirt perfect for warm weather. Crafted from premium organic cotton.",
         price:220,
-        tags:["new","blue","summer"]
+        tags:["new","blue","summer"],
+        rating: 4.8,
+        stock: true,
+        trending: true,
+        category: "Shirts",
+        extraImages: ["products/f1.jpg", "products/f2.jpg", "products/f3.jpg"]
     },
-
     {
         id:2,
         name:"Summer Green",
         src:"products/f2.jpg",
-        desc:"",
+        desc:"Elevate your beach look with this vibrant green summer shirt. Designed for comfort and style.",
         price:260,
-        tags:["new","green","beach"]
+        tags:["new","green","beach"],
+        rating: 4.5,
+        stock: true,
+        trending: false,
+        category: "Shirts",
+        extraImages: ["products/f2.jpg", "products/f1.jpg", "products/f4.jpg"]
     },
-
     {
         id:3,
         name:"Party Floral Shirt",
         src:"products/f3.jpg",
-        desc:"",
+        desc:"Make a statement at your next party with this bold red floral shirt.",
         price:399,
-        tags:["old","red","party"]
+        tags:["old","red","party"],
+        rating: 4.2,
+        stock: false,
+        trending: true,
+        category: "Shirts",
+        extraImages: ["products/f3.jpg", "products/f6.jpg", "products/f1.jpg"]
     },
-
     {
         id:4,
-        name:"Floral Summer Shirt",
+        name:"White Summer Tee",
         src:"products/f4.jpg",
-        desc:"",
+        desc:"An essential white summer tee. Minimalist design for everyday wear.",
         price:399,
-        tags:["old","white","beach"]
+        tags:["old","white","beach"],
+        rating: 4.9,
+        stock: true,
+        trending: false,
+        category: "T-Shirts",
+        extraImages: ["products/f4.jpg", "products/f5.jpg", "products/f1.jpg"]
     },
     {
         id:5,
-        name:"Beach Shirt",
+        name:"Beach Casual Shirt",
         src:"products/f5.jpg",
-        desc:"",
+        desc:"Stay relaxed with this casual beach shirt, featuring a relaxed fit.",
         price:579,
-        tags:["old","white","beach"]
-    }
-,
+        tags:["old","white","beach"],
+        rating: 4.6,
+        stock: true,
+        trending: true,
+        category: "Shirts",
+        extraImages: ["products/f5.jpg", "products/f4.jpg", "products/f6.jpg"]
+    },
     {
         id:6,
-        name:"Shirt Party Red",
+        name:"Classic Party Red",
         src:"products/f6.jpg",
-        desc:"",
+        desc:"A classic red shirt for party wear. Stand out from the crowd.",
         price:579,
-        tags:["old","red","party"]
+        tags:["old","red","party"],
+        rating: 4.3,
+        stock: true,
+        trending: false,
+        category: "Shirts",
+        extraImages: ["products/f6.jpg", "products/f3.jpg", "products/f1.jpg"]
     },
-
     {
         id:7,
-        name:"Party Floral Shirt",
+        name:"Vintage Floral",
         src:"products/f3.jpg",
-        desc:"",
+        desc:"A vintage take on the floral shirt. Soft tones and comfortable fabric.",
         price:399,
-        tags:["old","red","party"]
+        tags:["old","red","party"],
+        rating: 4.7,
+        stock: true,
+        trending: true,
+        category: "Shirts",
+        extraImages: ["products/f3.jpg", "products/f2.jpg", "products/f1.jpg"]
     },
     {
         id:8,
-        name:"Shirt Party Red",
+        name:"Red Evening Shirt",
         src:"products/f6.jpg",
-        desc:"",
+        desc:"Perfect for evening events, this red shirt brings sophistication and style.",
         price:579,
-        tags:["old","red","party"]
+        tags:["old","red","party"],
+        rating: 4.1,
+        stock: false,
+        trending: false,
+        category: "Shirts",
+        extraImages: ["products/f6.jpg", "products/f5.jpg", "products/f4.jpg"]
     },
     {
         id:9,
-        name:"Floral Summer Shirt",
+        name:"Ocean Blue Summer",
         src:"products/f1.jpg",
-        desc:"",
+        desc:"Dive into summer with this ocean blue patterned shirt.",
         price:220,
-        tags:["new","blue","summer"]
-    },
-
-
+        tags:["new","blue","summer"],
+        rating: 4.8,
+        stock: true,
+        trending: true,
+        category: "Shirts",
+        extraImages: ["products/f1.jpg", "products/f2.jpg", "products/f3.jpg"]
+    }
 ]
 
 export {products}

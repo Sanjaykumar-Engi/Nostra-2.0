@@ -1,117 +1,182 @@
-import {products} from "./products.js";
+import { products } from './products.js';
 
-
-var offerBar = document.querySelector(".offer-bar")
-
-document.getElementById("offer-close").addEventListener("click",
-
-function(){
-    offerBar.style.display="none"
-}
-)
-
-var sideNavMenu=document.querySelector(".navbar-menu-toggle")
-var sidenavbar = document.querySelector(".side-navbar")
-sideNavMenu.addEventListener("click",function(){
-   
-    sidenavbar.style.marginLeft="0px"
-})
-
-document.getElementById("side-navbar-close").addEventListener("click",()=>{
-    document.querySelector(".side-navbar").style.marginLeft = "-60%"
-})
-
-
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('collections-grid');
+    const noResults = document.getElementById('no-results-msg');
+    const productCountDisplay = document.getElementById('product-count-display');
     
-   
+    if (!grid) return; // Not on collections page
 
+    // State
+    let activeFilters = [];
+    let currentSort = 'featured';
 
+    // Sidebar Toggles (Mobile)
+    const mobileFilterBtn = document.getElementById('mobile-filter-btn');
+    const filterSidebar = document.querySelector('.filter-sidebar');
+    const closeFilters = document.getElementById('close-filters');
 
-var container=document.querySelector(".products")
-products.forEach((product)=>{
-    var createItem = document.createElement("div")
-    createItem.classList.add("product")
-    createItem.innerHTML=` <img style="width: 20vw;" src="img/${product.src}">
-    <h1>${product.name}</h1>
-    <p>₹${product.price}</p>
-    <tags style="visibility:hidden;">${product.tags}</tags>`
+    if (mobileFilterBtn && filterSidebar && closeFilters) {
+        mobileFilterBtn.addEventListener('click', () => {
+            filterSidebar.classList.add('active');
+        });
+        closeFilters.addEventListener('click', () => {
+            filterSidebar.classList.remove('active');
+        });
+    }
 
-    container.append(createItem)
-})
+    // Toggle filter sections
+    document.querySelectorAll('.filter-title').forEach(title => {
+        title.addEventListener('click', () => {
+            const content = title.nextElementSibling;
+            const icon = title.querySelector('i');
+            if(content.style.display === 'none') {
+                content.style.display = 'flex';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.display = 'none';
+                icon.style.transform = 'rotate(-180deg)';
+            }
+        });
+    });
 
-var filterList =[]
-var tags = document.getElementsByName("tags")
-console.log(tags)
+    // Event Listeners for Filters
+    const checkboxes = document.querySelectorAll('.filter-sidebar input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                activeFilters.push(e.target.value);
+            } else {
+                activeFilters = activeFilters.filter(f => f !== e.target.value);
+            }
+            updateGrid();
+        });
+    });
 
-tags.forEach((tag)=>{
-    tag.addEventListener("change",(e)=>{
+    // Clear filters button
+    const clearFiltersBtn = document.getElementById('clear-filters');
+    if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', () => {
+            checkboxes.forEach(cb => cb.checked = false);
+            activeFilters = [];
+            updateGrid();
+        });
+    }
 
-        if(e.target.checked)
-        {
-        filterList.push(e.target.value)
-        console.log(filterList)
-        update()
+    // Sorting
+    const sortSelect = document.getElementById('sort-select');
+    const desktopSortSelect = document.getElementById('desktop-sort-select');
+
+    function handleSortChange(e) {
+        currentSort = e.target.value;
+        // Sync the other select
+        if (e.target === sortSelect && desktopSortSelect) desktopSortSelect.value = currentSort;
+        if (e.target === desktopSortSelect && sortSelect) sortSelect.value = currentSort;
+        updateGrid();
+    }
+
+    if(sortSelect) sortSelect.addEventListener('change', handleSortChange);
+    if(desktopSortSelect) desktopSortSelect.addEventListener('change', handleSortChange);
+
+    function createProductCard(product) {
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        const isWished = wishlist.includes(product.id);
+        const heartIcon = isWished ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
+        const heartClass = isWished ? 'active' : '';
         
-        }
-        else{
-            filterList = filterList.filter(item => item !== e.target.value);
-            update()
+        let badgesHTML = '<div class="product-badges">';
+        if (product.tags.includes('new')) badgesHTML += '<span class="badge-new">New</span>';
+        if (product.trending) badgesHTML += '<span class="badge-trending">Trending</span>';
+        if (!product.stock) badgesHTML += '<span class="badge-sale">Out of Stock</span>';
+        badgesHTML += '</div>';
 
-        }
+        let starsHTML = '<div class="stars">';
+        const fullStars = Math.floor(product.rating);
+        for(let i=0; i<fullStars; i++) starsHTML += '<i class="fa-solid fa-star"></i>';
+        if(product.rating % 1 !== 0) starsHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
+        starsHTML += '</div>';
 
-        
-       
-    })
-})
+        return `
+            <div class="product-card" data-id="${product.id}">
+                <div class="product-image-container">
+                    ${badgesHTML}
+                    <img src="img/${product.src}" alt="${product.name}" class="product-img" loading="lazy">
+                    <div class="product-actions">
+                        <button class="action-icon-btn add-to-wishlist ${heartClass}" aria-label="Add to Wishlist">
+                            ${heartIcon}
+                        </button>
+                        <button class="action-icon-btn quick-view-btn" aria-label="Quick View">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                        <button class="action-icon-btn add-to-cart-btn" aria-label="Add to Cart">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">${product.category || 'Clothing'}</p>
+                    <h3 class="product-title">${product.name}</h3>
+                    ${starsHTML}
+                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                </div>
+            </div>
+        `;
+    }
 
-// var searchInput = document.getElementById("searchInput")
-// searchInput.addEventListener("keyup",function(){
-//     update()
-// })
+    function updateGrid() {
+        let filteredProducts = [...products];
 
-function update()
-{
+        // Filtering Logic
+        if (activeFilters.length > 0) {
+            filteredProducts = filteredProducts.filter(product => {
+                // Determine if product matches ALL active filters? Or ANY? Usually ANY within a category, but we just check if it has any overlapping tags.
+                // For a more advanced filter, we'd group by category. Here, if it has any tag that matches the active filters, we show it (OR logic). 
+                // But if they select "instock", it must be in stock.
+                let matchesTags = true;
+                
+                // Separate out the 'instock' filter
+                const isInstockRequired = activeFilters.includes('instock');
+                const otherFilters = activeFilters.filter(f => f !== 'instock');
 
-    
-
-    
-
-    
-    var productList = document.querySelectorAll(".product")
-    for(var i=0;i<productList.length;i++){
-        var check = false
-        var product=productList[i]
-        console.log(product)
-        var temp=product.querySelector("tags").innerHTML
-       
-        console.log("elemen"+temp)
-        
-
-        const tempFilterArray = temp.split(',');
-        
-        console.log("tempfilterarray"+tempFilterArray)
-        console.log("filterlist"+filterList)
-       
-            filterList.forEach((j)=>{
-                tempFilterArray.forEach((i)=>{
-                if(j==i)
-                {
-                    check=true
+                if (isInstockRequired && !product.stock) {
+                    return false;
                 }
-            })
-        })
 
+                if (otherFilters.length > 0) {
+                    // It must have at least one of the tags selected
+                    matchesTags = otherFilters.some(filter => product.tags.includes(filter));
+                }
 
-        if(!check && filterList.length>0)
-        {
-            product.style.display="none"
-        }
-        else{
-            product.style.display="block"
+                return matchesTags;
+            });
         }
 
+        // Sorting Logic
+        if (currentSort === 'price-low') {
+            filteredProducts.sort((a, b) => a.price - b.price);
+        } else if (currentSort === 'price-high') {
+            filteredProducts.sort((a, b) => b.price - a.price);
+        } else if (currentSort === 'newest') {
+            filteredProducts.sort((a, b) => {
+                const aNew = a.tags.includes('new') ? 1 : 0;
+                const bNew = b.tags.includes('new') ? 1 : 0;
+                return bNew - aNew;
+            });
+        }
+        // 'featured' is default order (no sort)
+
+        // Render
+        if (filteredProducts.length === 0) {
+            grid.innerHTML = '';
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+            grid.innerHTML = filteredProducts.map(createProductCard).join('');
+        }
         
-    };
+        productCountDisplay.textContent = filteredProducts.length;
+    }
 
-
-}
+    // Initial render
+    updateGrid();
+});

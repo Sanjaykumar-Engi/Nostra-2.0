@@ -3,154 +3,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collections</title>
+    <title>Nostra | Collections</title>
     <!--Link CSS File-->
     <link rel="stylesheet" href="style.css">
     <!--Link Google Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <!--Link Font Awesome-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
 </head>
-<body>
-
-    <!--Offer Bar-->
-
-    <div class="offer-bar">
-        <p>Sign Up and <b>GET 20% OFF</b> for your first Order
-        <i id="offer-close"  style="margin-left: 10%; cursor: pointer;" class="fa-solid fa-xmark"></i>
-        </p>
+<body class="collections-page">
+    <!-- Loading Animation -->
+    <div id="loader" class="loader-container">
+        <div class="loader-spinner"></div>
     </div>
 
-    
-
-   
-
-        <!--Navigation Bar-->
-        <nav class="navbar">
-            <h1>Nostra</h1>
-            <div class="navbar-links">
-                <p class="navbar-link"><a href="./index.html">Home</a></p>
-                <p class="navbar-link"><a href="./index.html/#new-arrival">New Arrival</a></p>
-                <p class="navbar-link"><a href="./index.html/#most-wanted">Most Wanted</a></p>
-                <p class="navbar-link"><a href="./index.html/collections">Collections</a></p>
-                <p class="navbar-link"><a href="./contactus.html">Contact Us</a></p>
-            </div>
-            
-
-            <div class="navbar-menu-toggle">
-                <i id="side-navbar-activate" class="fa-solid fa-bars"></i>
-            </div>
-
-            
-
-            
-
+    <!--Navigation Bar-->
+    <header class="navbar" id="navbar">
+        <div class="navbar-logo">
+            <a href="index.html"><h1>Nostra</h1></a>
+        </div>
+        <nav class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#new-arrival">New Arrival</a>
+            <a href="index.html#most-wanted">Most Wanted</a>
+            <a href="collections.html" class="active">Collections</a>
+            <a href="contactus.html">Contact Us</a>
         </nav>
+        <div class="navbar-actions">
+            <button id="theme-toggle" aria-label="Toggle Dark Mode" class="action-btn"><i class="fa-regular fa-moon"></i></button>
+            <a href="#" aria-label="Wishlist" class="action-btn" id="wishlist-btn">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge" id="wishlist-count">0</span>
+            </a>
+            <button class="navbar-menu-toggle" id="side-navbar-activate" aria-label="Open Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
 
-        <!--Side Navbar-->
+    <!--Side Navbar-->
+    <aside class="side-navbar" id="side-navbar"> 
+        <div class="side-navbar-header">
+            <h2>Menu</h2>
+            <button id="side-navbar-close" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="side-navbar-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#new-arrival">New Arrival</a>
+            <a href="index.html#most-wanted">Most Wanted</a>
+            <a href="collections.html">Collections</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+    </aside>
 
-        <div class="side-navbar"> 
-            <p style="text-align: right;">
-                <i id="side-navbar-close" class="fa-solid fa-xmark"></i>
-            </p>
-            <div class="side-navbar-links">
+    <!-- Page Header -->
+    <section class="page-header section-padding">
+        <h1 class="page-title">Summer Collection</h1>
+        <p class="page-subtitle">Embrace the season with our curated selection of lightweight, breathable pieces.</p>
+    </section>
 
-                 <p class="side-navbar-link"><a href="./index.html">Home</a></p>
-                <p class="side-navbar-link"><a href="./index.html">New Arrival</a></p>
-            <p class="side-navbar-link"><a href="./index.html">Most Wanted</a></p>
-            <p class="side-navbar-link"><a href="./collections.html">Collections</a></p>
-            <p class="side-navbar-link"><a href="./contactus.html">Contact Us</a></p>
-            </div>
-            
+    <main class="container">
+        <div class="collections-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filter-sidebar">
+                <div class="filter-header-mobile">
+                    <h3>Filters</h3>
+                    <button id="close-filters"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Sort (Visible mainly on mobile or integrated) -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Sort By <i class="fa-solid fa-chevron-down toggle-icon"></i></h3>
+                    <div class="filter-content">
+                        <select id="sort-select" class="modern-select">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Category <i class="fa-solid fa-chevron-down toggle-icon"></i></h3>
+                    <div class="filter-content">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="tags" value="summer">
+                            <span class="checkmark"></span> Summer
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="tags" value="party">
+                            <span class="checkmark"></span> Party
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="tags" value="beach">
+                            <span class="checkmark"></span> Beach
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3 class="filter-title">Color <i class="fa-solid fa-chevron-down toggle-icon"></i></h3>
+                    <div class="filter-content color-filters">
+                        <label class="color-checkbox" title="Red">
+                            <input type="checkbox" name="tags" value="red">
+                            <span class="color-swatch" style="background-color: #C17C5D;"></span>
+                        </label>
+                        <label class="color-checkbox" title="Blue">
+                            <input type="checkbox" name="tags" value="blue">
+                            <span class="color-swatch" style="background-color: #4A6984;"></span>
+                        </label>
+                        <label class="color-checkbox" title="White">
+                            <input type="checkbox" name="tags" value="white">
+                            <span class="color-swatch" style="background-color: #F7F6F3; border: 1px solid #ccc;"></span>
+                        </label>
+                        <label class="color-checkbox" title="Green">
+                            <input type="checkbox" name="tags" value="green">
+                            <span class="color-swatch" style="background-color: #395144;"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Arrivals <i class="fa-solid fa-chevron-down toggle-icon"></i></h3>
+                    <div class="filter-content">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="tags" value="new">
+                            <span class="checkmark"></span> New Arrivals
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="tags" value="old">
+                            <span class="checkmark"></span> Previous Season
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3 class="filter-title">Availability <i class="fa-solid fa-chevron-down toggle-icon"></i></h3>
+                    <div class="filter-content">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="tags" value="instock" id="in-stock-filter">
+                            <span class="checkmark"></span> In Stock Only
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid Area -->
+            <section class="products-area">
+                <div class="products-header">
+                    <button id="mobile-filter-btn" class="btn-secondary"><i class="fa-solid fa-filter"></i> Filters</button>
+                    <div class="products-count"><span id="product-count-display">0</span> Products</div>
+                    <div class="desktop-sort">
+                        <label for="desktop-sort-select">Sort by:</label>
+                        <select id="desktop-sort-select" class="modern-select">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="product-grid" id="collections-grid">
+                    <!-- Products dynamically inserted via JS -->
+                </div>
+                
+                <div class="no-results" id="no-results-msg" style="display: none;">
+                    <h3>No products found.</h3>
+                    <p>Try adjusting your filters.</p>
+                    <button class="btn-secondary" id="clear-filters">Clear All Filters</button>
+                </div>
+            </section>
         </div>
 
-        <div class="container">
-
-            <div class="divide-section">
-                <div class="filter-section">
-                   
-                    <h3 class="filter-section-occasion">Occasion</h3>
-                    <div>
-                        <input type="checkbox" name="tags" value="summer"> Summer <br>
-                        <input type="checkbox" name="tags" value="party"> Party <br>
-                        <input type="checkbox" name="tags" value="beach"> Beach 
-
+        <!-- Newsletter -->
+        <section class="newsletter-section section-padding reveal-scroll">
+            <div class="newsletter-content">
+                <h2>Join our Newsletter</h2>
+                <p>Signup for our email newspaper to get exclusive discounts, updates, and more</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <input type="email" placeholder="Your email address" required class="modern-input">
+                        <button type="submit" class="btn-primary">Subscribe <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
-                   
-                    <h3 class="filter-section-colors"> Colors </h3>
-                    <div>
-                    <input type="checkbox" name="tags" value="red"> Red <br>
-                        <input type="checkbox" name="tags" value="blue"> Blue <br>
-                        <input type="checkbox" name="tags" value="white"> White <br>
-                        <input type="checkbox" name="tags" value="green"> Green
-                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
 
-                    <h3 class="filter-section-arrivals"> Arrivals </h3>
-                    <div>
-                    <input type="checkbox" name="tags" value="new"> New <br>
-                        <input type="checkbox" name="tags" value="old"> Old
-                      
-                    </div>
-
-                    
-                    <hr class="vertical-line">
-                </div>
-
-                <div class="product-section">
-                    <form class="navbar-search">
-                        <input type="search" placeholder="search">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </form>
-
-                    <div class="products">
-
-                    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Reusing same footer as index.html for consistency -->
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2 class="footer-logo">Nostra</h2>
+                <p>Modern essentials crafted with purpose. Redefining everyday wear.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
                 </div>
             </div>
-
-
-
-    <div class="news">
-        <h2>Join our News Letter</h2>
-        <p style="text-align: center;">Signup for our email newspaper to get exclusive discounts, updates, and more</p>
-        <div style="margin-top: 10px;">
-        <input class="search">
-    </div>
-    <div>
-        <button> Subscribe <i class="fa-solid fa-arrow-right"></i> </button>
-    </div>
-    </div>
-
-    </div>
-
-    <div class="footer">
-        <div class="footer-container">
-            <div class="footer-box-1">
-                <h2 class="headingText">Nostra</h2>
-                <p>The Standard chunk of Lorem ipsum
-                    used since the 1500s is reprodused
-                    below for those interest</p>
-                <div class="footer-icon-container">
-                    <i class="icon fa-brands fa-instagram" style="color: #ffffff;"></i>
-                    <i class="icon fa-brands fa-twitter" style="color: #ffffff;"></i>
-                    <i class="icon fa-brands fa-facebook" style="color: #ffffff;"></i>
-                </div>
+            <div class="footer-links">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
             </div>
-
-            
-
+            <div class="footer-links">
+                <h3>Collections</h3>
+                <ul>
+                    <li><a href="#">Summer 2024</a></li>
+                    <li><a href="#">Essentials</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
         </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year">2023</span> Nostra.com. All rights reserved.</p>
+        </div>
+    </footer>
 
-        <p class="subtitle">@ 2023 Nostra.com</p>
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal" id="close-quick-view">&times;</span>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <img id="qv-main-img" src="" alt="Product">
+                    <div class="modal-thumbnails" id="qv-thumbnails"></div>
+                </div>
+                <div class="modal-info">
+                    <h2 id="qv-title">Product Title</h2>
+                    <p id="qv-price" class="price">$0.00</p>
+                    <div class="stars" id="qv-rating"></div>
+                    <p id="qv-desc" class="desc">Description goes here.</p>
+                    <div class="modal-actions">
+                        <button class="btn-primary w-100" id="qv-add-cart">Add to Cart</button>
+                        <button class="btn-secondary w-100" id="qv-add-wishlist">Add to Wishlist <i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-   
-    
-    <!--Link Javascript File-->
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
     <script type="module" src="collections.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
